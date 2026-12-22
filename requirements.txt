@@ -1,5 +1,5 @@
 Flask
 Pillow
 PyPDF2
-reportlabs
+reportlab
 gunicorn
