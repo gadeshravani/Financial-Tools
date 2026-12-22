@@ -2,3 +2,4 @@ Flask
 Pillow
 PyPDF2
 reportlabs
+gunicorn
