@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Smart EMI Calculator</h2>
+
+<form method="POST">
+    <input type="number" name="amount" placeholder="Loan Amount" required>
+    <input type="number" name="rate" placeholder="Interest Rate (%)" required>
+    <input type="number" name="months" placeholder="Loan Duration (Months)" required>
+    <button type="submit">Calculate</button>
+</form>
+
+{% if result %}
+<div class="result">
+    <h3>Loan Analysis 📊</h3>
+
+    <p><b>Monthly EMI:</b> ₹ {{ result.emi }}</p>
+    <p><b>Total Payment:</b> ₹ {{ result.total }}</p>
+    <p><b>Total Interest:</b> ₹ {{ result.interest }}</p>
+
+    <p><b>Suggestion:</b> {{ result.suggestion }}</p>
+
+    {% if result.interest > result.emi %}
+        <p style="color:red;">⚠ You are paying a lot in interest!</p>
+    {% endif %}
+</div>
+{% endif %}
+
+{% endblock %}

@@ -1,0 +1,8 @@
+*.db
+*.pdf
+__pycache__/
+.env
+venv/
+.venv/
+tempCodeRunnerFile.py
+Screenshot (1).png

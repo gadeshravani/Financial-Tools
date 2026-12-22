@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>PDF Tools</h2>
+
+<!-- MERGE PDF -->
+<h3>Merge PDF</h3>
+<form action="/merge_pdf" method="POST" enctype="multipart/form-data">
+    <input type="file" name="files" multiple required><br><br>
+    <button type="submit">Merge PDF</button>
+</form>
+
+<hr>
+
+<!-- SPLIT PDF -->
+<h3>Split PDF</h3>
+<form action="/split_pdf" method="POST" enctype="multipart/form-data">
+    <input type="file" name="file" required><br><br>
+    <button type="submit">Split PDF</button>
+</form>
+
+<hr>
+
+<!-- IMAGE TO PDF -->
+<h3>Image to PDF</h3>
+<form action="/image_to_pdf" method="POST" enctype="multipart/form-data">
+    <input type="file" name="file" required><br><br>
+    <button type="submit">Convert to PDF</button>
+</form>
+
+{% endblock %}

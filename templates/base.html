@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Finance Portal</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<!-- NOTICE -->
+<div style="background:#fff3cd; padding:10px; text-align:center;">
+</div>
+
+<div class="layout">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+        <h2>Portal</h2>
+
+        <a href="/dashboard">Dashboard</a>
+        <a href="/income_tax">Income Tax</a>
+        <a href="/gst">GST</a>
+        <a href="/pdf">PDF Tools</a>
+        <a href="/view_tax">Tax Records</a>
+        <a href="/view_gst">GST Records</a>
+        <a href="/emi">EMI Calculator</a>
+        <a href="/investment">Investment Planner</a>
+         <a href="/about">About Us</a>
+        <a href="/contact">Contact Us</a>
+        <a href="/view_contact">Contact Messages</a>
+        <a href="/logout">Logout</a>
+    </div>
+
+    <!-- MAIN -->
+    <div class="main">
+        <div class="topbar">
+            <h2>Finance & Utility Portal</h2>
+        </div>
+
+        <div class="content">
+            {% block content %}{% endblock %}
+        </div>
+    </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+    <p>© 2026 Finance Portal | Developed by Shravani</p>
+</footer>
+
+</body>
+</html>
+<footer>
+    <p>© 2026 Finance & Utility Portal | Developed by Shravani</p>
+</footer>

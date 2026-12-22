@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>GST Invoice Filing</h2>
+
+<form method="POST">
+
+<!-- BUSINESS DETAILS -->
+<div class="section">
+<h3>Business Details</h3>
+
+<input type="text" name="gstin" placeholder="GSTIN Number" required>
+<input type="text" name="bname" placeholder="Business Name" required>
+
+</div>
+
+<!-- INVOICE TABLE -->
+<div class="section">
+<h3>Invoice Details</h3>
+
+<table id="invoiceTable">
+<tr>
+<th>Item</th>
+<th>Quantity</th>
+<th>Price</th>
+</tr>
+
+<tr>
+<td><input type="text" name="item[]" required></td>
+<td><input type="number" name="qty[]" required></td>
+<td><input type="number" name="price[]" required></td>
+</tr>
+
+</table>
+
+<button type="button" onclick="addRow()">+ Add Item</button>
+
+</div>
+
+<!-- GST RATE -->
+<div class="section">
+<h3>GST Details</h3>
+
+<input type="number" name="rate" placeholder="GST Rate (%)" required>
+
+</div>
+
+<button type="submit">Generate Invoice</button>
+
+</form>
+
+{% if result %}
+<div class="result">
+<h3>Invoice Generated ✅</h3>
+<p>Total Amount: ₹ {{ result.amount }}</p>
+<p>GST: ₹ {{ result.gst }}</p>
+<p>CGST: ₹ {{ result.cgst }}</p>
+<p>SGST: ₹ {{ result.sgst }}</p>
+<p>Final Total: ₹ {{ result.total }}</p>
+</div>
+{% endif %}
+
+<script>
+function addRow() {
+    let table = document.getElementById("invoiceTable");
+    let row = table.insertRow();
+
+    row.innerHTML = `
+    <td><input type="text" name="item[]" required></td>
+    <td><input type="number" name="qty[]" required></td>
+    <td><input type="number" name="price[]" required></td>
+    `;
+}
+</script>
+
+{% endblock %}

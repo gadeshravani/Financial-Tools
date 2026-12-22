@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h1 style="margin-bottom: 30px;">Welcome</h1>
+
+<div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 25px;">
+
+    <!-- Income Tax -->
+    <div style="background:  rgb(235, 226, 226); padding: 40px; border-radius: 15px; text-align: center; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
+        <h2>Income Tax</h2>
+        <p>calculate income tax</p>
+        <a href="/income_tax">
+            <button style="background: #28a745; color: white; border: none; padding: 10px 20px; border-radius: 8px;">
+                Open
+            </button>
+        </a>
+    </div>
+
+    <!-- GST -->
+    <div style="background:  rgb(235, 226, 226); padding: 40px; border-radius: 15px; text-align: center; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
+        <h2>GST</h2>
+        <p>Calculate GST easily</p>
+        <a href="/gst">
+            <button style="background: #28a745; color: white; border: none; padding: 10px 20px; border-radius: 8px;">
+                Open
+            </button>
+        </a>
+    </div>
+
+    <!-- PDF Tools -->
+    <div style="background: rgb(235, 226, 226); padding: 40px; border-radius: 15px; text-align: center; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
+        <h2>PDF Tools</h2>
+        <p>Merge, Split PDFs</p>
+        <a href="/pdf_tools">
+            <button style="background: #28a745; color: white; border: none; padding: 10px 20px; border-radius: 8px;">
+                Open
+            </button>
+        </a>
+    </div>
+
+    <!-- EMI Calculator -->
+    <div style="background:  rgb(235, 226, 226); padding: 40px; border-radius: 15px; text-align: center; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
+        <h2>EMI Calculator</h2>
+        <p>Calculate monthly loan EMI</p>
+        <a href="/emi">
+            <button style="background: #28a745; color: white; border: none; padding: 10px 20px; border-radius: 8px;">
+                Open
+            </button>
+        </a>
+    </div>
+
+    <!-- Investment Planner -->
+    <div style="background:  rgb(235, 226, 226); padding: 40px; border-radius: 15px; text-align: center; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
+        <h2>Investment Planner</h2>
+        <p>Plan your future investments</p>
+        <a href="/investment">
+            <button style="background: #28a745; color: white; border: none; padding: 10px 20px; border-radius: 8px;">
+                Open
+            </button>
+        </a>
+    </div>
+
+</div>
+
+{% endblock %}

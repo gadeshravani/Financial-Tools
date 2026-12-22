@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Income Tax Records</h2>
+
+<table border="1">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>PAN</th>
+            <th>Age</th>
+            <th>Gender</th>
+            <th>Income</th>
+            <th>Deduction</th>
+            <th>Tax</th>
+            <th>Slab</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for row in data %}
+        <tr>
+            <td>{{ row[0] }}</td>
+            <td>{{ row[1] }}</td>
+            <td>{{ row[2] }}</td>
+            <td>{{ row[3] }}</td>
+            <td>{{ row[4] }}</td>
+            <td>{{ row[5] }}</td>
+            <td>{{ row[6] }}</td>
+            <td>₹ {{ "%.2f"|format(row[7]) }}</td>
+            <td>{{ row[8] }}</td>
+            <td>
+                <a href="/delete_tax/{{ row[0] }}" onclick="return confirm('Are you sure?')">
+                    Delete
+                </a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+
+</table>
+
+{% endblock %}

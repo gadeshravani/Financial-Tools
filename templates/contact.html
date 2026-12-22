@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Contact Us</h2>
+
+<div class="section">
+
+<h3>Our Details</h3>
+<p>Email: support@financeportal.com</p>
+<p>Phone: 7219531309</p>
+<p>Location: Pune, India</p>
+
+<hr>
+
+<h3>Send Message</h3>
+
+<form method="POST">
+<input type="text" name="name" placeholder="Your Name" required>
+
+<input type="email" name="email" placeholder="Your Email" required>
+
+<textarea name="message" placeholder="Your Message" required></textarea>
+
+<button type="submit">Send Message</button>
+</form>
+
+</div>
+
+{% endblock %}

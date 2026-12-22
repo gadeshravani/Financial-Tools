@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Income Tax Filing</h2>
+
+<form method="POST">
+
+<div class="section">
+<h3>Personal Details</h3>
+
+<input type="text" name="name" placeholder="Full Name" required>
+<input type="text" name="pan" placeholder="PAN Number" required>
+<input type="number" name="age" placeholder="Age" required>
+
+<select name="gender">
+<option>Male</option>
+<option>Female</option>
+</select>
+
+<input type="text" name="aadhaar" placeholder="Aadhaar Number" required>
+<input type="text" name="address" placeholder="Address" required>
+<input type="text" name="mobile" placeholder="Mobile Number" required>
+
+</div>
+
+<div class="section">
+<h3>Income Details</h3>
+<input type="number" name="income" placeholder="Annual Income" required>
+</div>
+
+<div class="section">
+<h3>Deductions</h3>
+<input type="number" name="deduction" placeholder="Total Deductions" required>
+</div>
+
+<button type="submit">Submit</button>
+
+</form>
+
+{% if result %}
+<div class="result">
+<h3>Submitted Successfully ✅</h3>
+<p>Name: {{ result.name }}</p>
+<p>PAN: {{ result.pan }}</p>
+<p>Tax: ₹ {{ result.tax }}</p>
+</div>
+{% endif %}
+
+{% endblock %}
+{% if result %}
+<div class="result">
+    <p>Name: {{ result.name }}</p>
+    <p>PAN: {{ result.pan }}</p>
+    <p>Tax Amount: ₹ {{ result.tax }}</p>
+
+    <p><b>Tax Slab Applied:</b>
+    <p>Tax Amount: ₹ {{ result.tax }}</p>
+    <p>Tax Slab: {{ result.slab }}</p>
+    {% if result.tax == 0 %}
+        No Tax (Below 2.5L)
+    {% elif result.tax < 50000 %}
+        5% Slab
+    {% elif result.tax < 200000 %}
+        20% Slab
+    {% else %}
+        30% Slab
+    {% endif %}
+    </p>
+</div>
+{% endif %}

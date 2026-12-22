@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Smart Investment Planner</h2>
+
+<form method="POST">
+    <input type="number" name="principal" placeholder="Investment Amount" required>
+    <input type="number" name="rate" placeholder="Annual Interest Rate (%)" required>
+    <input type="number" name="time" placeholder="Investment Period (Years)" required>
+
+    <button type="submit">Analyze Investment</button>
+</form>
+
+{% if result %}
+<div class="result">
+    <h3>Investment Analysis 📊</h3>
+
+    <p><b>Invested Amount:</b> ₹ {{ result.principal }}</p>
+    <p><b>Maturity Amount:</b> ₹ {{ result.amount }}</p>
+    <p><b>Interest Earned:</b> ₹ {{ result.interest }}</p>
+    <p><b>Profit %:</b> {{ result.profit_percent }}%</p>
+
+    <p><b>Status:</b> {{ result.status }}</p>
+    <p><b>Suggestion:</b> {{ result.suggestion }}</p>
+</div>
+{% endif %}
+
+{% endblock %}

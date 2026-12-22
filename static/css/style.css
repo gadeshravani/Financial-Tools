@@ -1,0 +1,315 @@
+/* ---------------- BODY ---------------- */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #eef2f7;
+}
+
+/* ---------------- LOGIN & SIGNUP PAGE ---------------- */
+.auth-container {
+    width: 350px;
+    margin: 80px auto;
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    text-align: center;
+}
+
+.auth-container h2 {
+    margin-bottom: 20px;
+}
+
+.auth-container input {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+}
+
+.auth-container button {
+    width: 100%;
+    padding: 10px;
+    background: #3498db;
+    color: white;
+    border: none;
+    border-radius: 5px;
+}
+
+.auth-container a {
+    display: block;
+    margin-top: 10px;
+}
+
+/* ---------------- LAYOUT ---------------- */
+.layout {
+    display: flex;
+}
+
+/* ---------------- SIDEBAR ---------------- */
+.sidebar {
+    width: 220px;
+    background: #2c3e50;
+    color: white;
+    height: 100vh;
+    padding: 20px;
+}
+
+.sidebar h2 {
+    text-align: center;
+}
+
+.sidebar a {
+    display: block;
+    color: white;
+    padding: 10px;
+    text-decoration: none;
+}
+
+.sidebar a:hover {
+    background: #34495e;
+}
+
+/* ---------------- MAIN ---------------- */
+.main {
+    flex: 1;
+}
+
+/* ---------------- TOPBAR ---------------- */
+.topbar {
+    background: white;
+    padding: 15px;
+    border-bottom: 1px solid #ccc;
+}
+
+/* ---------------- CONTENT ---------------- */
+.content {
+    padding: 20px;
+}
+
+/* ---------------- CARDS ---------------- */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+}
+
+.card a {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 8px 12px;
+    background: #27ae60;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+}
+
+/* ---------------- FORM ---------------- */
+.form-grid {
+    display: grid;
+    gap: 15px;
+    width: 50%;
+}
+
+input {
+    padding: 10px;
+}
+
+button {
+    padding: 10px;
+    background: #27ae60;
+    color: white;
+    border: none;
+}
+
+/* ---------------- RESULT ---------------- */
+.result {
+    margin-top: 20px;
+    background: #dff9fb;
+    padding: 15px;
+    border-radius: 10px;
+}
+
+/* ---------------- TABLE ---------------- */
+table {
+    width: 100%;
+    background: white;
+    border-collapse: collapse;
+}
+
+table th {
+    background: #2c3e50;
+    color: white;
+}
+
+table th, table td {
+    padding: 10px;
+    text-align: center;
+    border: 1px solid #ccc;
+}
+
+/* ---------------- FOOTER ---------------- */
+footer {
+    text-align: center;
+    padding: 10px;
+    background: #2c3e50;
+    color: white;
+}
+/* -------- HOME PAGE -------- */
+.home-container {
+    text-align: center;
+    margin-top: 120px;
+}
+
+.home-container h1 {
+    font-size: 36px;
+    color: #2c3e50;
+}
+
+.home-container p {
+    font-size: 18px;
+    margin-bottom: 30px;
+    color: #555;
+}
+
+.home-buttons {
+    margin-top: 20px;
+}
+
+.btn {
+    padding: 12px 20px;
+    background: #3498db;
+    color: white;
+    text-decoration: none;
+    margin: 10px;
+    border-radius: 5px;
+}
+
+.btn:hover {
+    background: #2980b9;
+}
+
+.secondary {
+    background: #2ecc71;
+}
+
+.secondary:hover {
+    background: #27ae60;
+}
+/* -------- HERO SECTION -------- */
+.hero {
+    height: 100vh;
+    background: linear-gradient(rgba(44,62,80,0.7), rgba(52,152,219,0.7)),
+                url('https://images.unsplash.com/photo-1554224155-6726b3ff858f');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* OVERLAY TEXT */
+.overlay {
+    text-align: center;
+    color: white;
+}
+
+.overlay h1 {
+    font-size: 45px;
+    margin-bottom: 10px;
+}
+
+.overlay p {
+    font-size: 20px;
+    margin-bottom: 30px;
+}
+
+/* BUTTONS */
+/* PREMIUM BUTTONS */
+.buttons .btn {
+    padding: 12px 25px;
+    margin: 10px;
+    border-radius: 30px;
+    text-decoration: none;
+    color: white;
+    
+    background: rgba(255, 255, 255, 0.2);
+    border: 2px solid white;
+    
+    backdrop-filter: blur(5px);
+    transition: 0.3s;
+}
+
+/* HOVER EFFECT */
+.buttons .btn:hover {
+    background: white;
+    color: #2c3e50;
+}
+
+/* SECOND BUTTON */
+.secondary {
+    border-color: #2ecc71;
+}
+
+.secondary:hover {
+    background: #2ecc71;
+    color: white;
+}
+.overlay h1 {
+    text-shadow: 2px 2px 8px rgba(0,0,0,0.7);
+}
+
+.overlay p {
+    text-shadow: 1px 1px 5px rgba(0,0,0,0.6);
+}
+.hero {
+    background: linear-gradient(rgba(0,0,0,0.8), rgba(44,62,80,0.8)),
+                url('https://images.unsplash.com/photo-1554224155-6726b3ff858f');
+}
+form {
+    margin-bottom: 15px;
+}
+
+form input {
+    width: 70%;
+}
+
+form button {
+    background: #ff7eb3;
+}
+textarea {
+    width: 100%;
+    height: 100px;
+    padding: 10px;
+    margin-top: 10px;
+}
+/* Submit button disabled */
+button:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+}
+
+/* Active button */
+button.active {
+    background-color: #28a745;
+    color: white;
+}
+
+/* Hover effect */
+button.active:hover {
+    background-color: #218838;
+}
+.result {
+    margin-top: 20px;
+    padding: 20px;
+    border-radius: 12px;
+    background: #f8f9fa;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
