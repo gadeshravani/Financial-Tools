@@ -15,6 +15,59 @@ app.secret_key = "financeportal123"
 # DATABASE
 def get_db():
     return sqlite3.connect("database.db")
+def init_db():
+    conn = get_db()
+    cur = conn.cursor()
+
+    cur.execute("""
+    CREATE TABLE IF NOT EXISTS user (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        username TEXT UNIQUE NOT NULL,
+        password TEXT NOT NULL
+    )
+    """)
+
+    cur.execute("""
+    CREATE TABLE IF NOT EXISTS tax (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        name TEXT,
+        pan TEXT,
+        age INTEGER,
+        gender TEXT,
+        income REAL,
+        deduction REAL,
+        tax REAL,
+        slab TEXT,
+        username TEXT
+    )
+    """)
+
+    cur.execute("""
+    CREATE TABLE IF NOT EXISTS gst (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        gstin TEXT,
+        amount REAL,
+        rate REAL,
+        gst REAL,
+        cgst REAL,
+        sgst REAL,
+        total REAL
+    )
+    """)
+
+    cur.execute("""
+    CREATE TABLE IF NOT EXISTS contact (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        name TEXT,
+        email TEXT,
+        message TEXT
+    )
+    """)
+
+    conn.commit()
+    conn.close()
+
+init_db()
 
 # HOME
 @app.route('/')
@@ -95,7 +148,7 @@ def income_tax():
             tax = (250000 * 0.05) + (taxable - 500000) * 0.2
             slab = "20%"
         else:
-            tax = (250000 * 0.05) + (500000 * 0.2) + (taxable - 1000000) * 0.3
+            tax = (250000 * 0.05) + (500000 * 0.2) + ((taxable - 1000000) * 0.3)
             slab = "30%"
         tax = round(tax, 2)
         username = session.get('username', 'guest')
